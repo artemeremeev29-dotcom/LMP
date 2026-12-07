@@ -1,0 +1,45 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+ id="ru.artem.lmp.player" version="1.0.0">
+
+    <name>LMP Player</name>
+
+    <js-module src="www/lmp-android.js" name="LmpAndroid">
+        <clobbers target="LMPAndroid"/>
+    </js-module>
+
+    <platform name="android">
+
+        <framework src="androidx.media3:media3-exoplayer:1.5.1"/>
+        <framework src="androidx.media3:media3-session:1.5.1"/>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+            <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+                android:maxSdkVersion="32"/>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <service
+                android:name="ru.artem.lmp.LmpPlaybackService"
+                android:exported="true"
+                android:foregroundServiceType="mediaPlayback">
+                <intent-filter>
+                    <action android:name="androidx.media3.session.MediaSessionService"/>
+                </intent-filter>
+            </service>
+        </config-file>
+
+        <source-file src="src/android/LmpPlayerPlugin.java"
+            target-dir="src/ru/artem/lmp"/>
+
+        <source-file src="src/android/LmpPlaybackService.java"
+            target-dir="src/ru/artem/lmp"/>
+
+    </platform>
+</plugin>
