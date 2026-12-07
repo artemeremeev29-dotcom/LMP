@@ -44,11 +44,25 @@ jobs:
 
       - name: Add LMP native player
         working-directory: app
-        run: cordova plugin add ../plugins/lmp-player
+        run: cordova plugin add ../plugins/lmp-play
+    
+      - name: Build Android APK
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4; do
+            echo "Build attempt $attempt"
 
-      - name: Build APK
-        working-directory: app
-        run: cordova build android --debug
+            if cordova build android --debug; then
+              exit 0
+            fi
+
+            if [ "$attempt" -lt 4 ]; then
+              echo "Waiting 30 seconds..."
+              sleep 30
+            fi
+          done
+
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
