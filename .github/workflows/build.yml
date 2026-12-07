@@ -1,0 +1,58 @@
+
+name: Build LMP Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Cordova
+        run: npm install -g cordova@12.0.0
+
+      - name: Create Android project
+        run: |
+          cordova create app ru.artem.lmp LMP
+          cp index.html style.css script.js app/www/
+          cp config.xml app/config.xml
+
+      - name: Add Android platform
+        working-directory: app
+        run: cordova platform add android@13.0.0
+
+      - name: Add LMP native player
+        working-directory: app
+        run: cordova plugin add ../plugins/lmp-player
+
+      - name: Build APK
+        working-directory: app
+        run: cordova build android --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LMP-Android-debug
+          path: app/platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
