@@ -1,0 +1,23 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<widget id="ru.artem.lmp" version="1.0.0"
+ xmlns="http://www.w3.org/ns/widgets"
+ xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+    <name>LMP</name>
+    <description>Artem Media Player</description>
+    <content src="index.html"/>
+
+    <access origin="*"/>
+    <allow-intent href="http://*/*"/>
+    <allow-intent href="https://*/*"/>
+
+    <preference name="AndroidXEnabled" value="true"/>
+    <preference name="Fullscreen" value="false"/>
+    <preference name="Orientation" value="default"/>
+    <preference name="AndroidLaunchMode" value="singleTop"/>
+
+    <platform name="android">
+        <preference name="android-minSdkVersion" value="23"/>
+    </platform>
+</widget>
