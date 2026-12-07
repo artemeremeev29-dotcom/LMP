@@ -44,9 +44,10 @@ jobs:
 
       - name: Add LMP native player
         working-directory: app
-        run: cordova plugin add ../plugins/lmp-play
-    
+        run: cordova plugin add ../plugins/lmp-player
+
       - name: Build Android APK
+        working-directory: app
         shell: bash
         run: |
           for attempt in 1 2 3 4; do
