@@ -1,0 +1,20 @@
+
+{
+  "name": "lmp-player",
+  "version": "1.0.0",
+  "description": "Native Android background audio player for LMP",
+  "cordova": {
+    "id": "ru.artem.lmp.player",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "cordova",
+    "android",
+    "media3",
+    "audio",
+    "player"
+  ],
+  "license": "MIT"
+}
